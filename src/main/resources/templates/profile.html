@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Profile</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+    <link rel="icon" type="image/png" th:href="@{/images/todolist_elite_logo.png}"/>
+    <link rel="stylesheet" th:href="@{/css/styles.css}"/>
+</head>
+<body>
+<div th:replace="fragments/sidebar :: sidebar"></div>
+<main class="home">
+
+    <div class="profile-page">
+
+        <div class="profile-header">
+            <h1 class="profile-title">Your Profile</h1>
+            <p class="profile-subtitle">Manage your account information</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <i class="bx bx-user-circle"></i>
+            </div>
+
+            <div class="profile-info">
+                <div class="profile-info-row">
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">
+                            <i class="bx bx-user"></i> Username
+                        </span>
+                        <span class="profile-info-value" th:text="${username}"></span>
+                    </div>
+                    <div class="profile-info-item">
+                        <span class="profile-info-label">
+                            <i class="bx bx-task"></i> Total Tasks
+                        </span>
+                        <span class="profile-info-value" th:text="${totalTasks}"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+<script th:src="@{/js/sidebar.js}"></script>
+<script th:src="@{/js/index.js}"></script>
+</body>
+</html>

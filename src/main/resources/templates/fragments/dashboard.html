@@ -1,0 +1,130 @@
+<div class="dashboard-container" th:fragment="dashboard"
+     xmlns:th="http://www.thymeleaf.org">
+
+    <!-- Metric Cards -->
+    <div class="dashboard">
+        <div class="metric-card pending-today" id="pending-today-card" onclick="loadTableData('pendingToday')">
+            <h3>Tasks Pending Today</h3>
+            <p id="tasks-pending-today" th:text="${totalPendingToday}"></p>
+        </div>
+        <div class="metric-card total-pending" id="pending-total-card" onclick="loadTableData('pendingTotal')">
+            <h3>Total Tasks Pending</h3>
+            <p id="tasks-pending-total" th:text="${totalPending}"></p>
+        </div>
+        <div class="metric-card total-completed" id="completed-total-card" onclick="loadTableData('completedTotal')">
+            <h3>Total Tasks Completed</h3>
+            <p id="tasks-completed-total" th:text="${totalCompleted}"></p>
+        </div>
+    </div>
+
+    <!-- Dynamic Table -->
+    <div class="task-table">
+        <div class="table-header-with-button">
+            <h3 id="table-title">Task Details</h3>
+            <a id="button-link" th:href="@{/tasks/add}">
+                <button class="btn btn-add" id="add-task-button" type="button">
+                    <span class="bx bx-add-to-queue"></span>
+                </button>
+            </a>
+        </div>
+
+        <!-- Desktop Table -->
+        <table class="desktop-table">
+            <colgroup>
+                <col/><col/><col/><col/>
+            </colgroup>
+            <thead>
+            <tr>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Options</th>
+            </tr>
+            </thead>
+            <tbody id="table-body">
+            <tr th:each="task: ${pendingTasks}"
+                th:data-type="${task.dueDate == today} ? 'pendingToday' : 'pendingTotal'">
+                <td th:text="${task.title}"></td>
+                <td>Pending</td>
+                <td th:text="${task.dueDate}"></td>
+                <td class="buttons-container">
+                    <form class="buttons-container flex-1" th:action="@{/api/tasks/update/}+${task.id}">
+                        <button class="btn btn-edit flex-1" type="submit">
+                            <span class="bx bx-edit"></span>
+                        </button>
+                    </form>
+                    <form class="buttons-container flex-1" th:action="@{/api/tasks/complete/}+${task.id}" th:method="post">
+                        <button class="btn btn-complete flex-1" onmousedown="party.confetti(this)" type="submit">
+                            <span class="bx bx-party"></span>
+                        </button>
+                    </form>
+                    <form class="buttons-container flex-1" method="post" th:action="@{/api/tasks/delete/}+${task.id}">
+                        <input name="_method" type="hidden" value="DELETE"/>
+                        <button class="btn btn-delete flex-1" type="submit">
+                            <span class="bx bx-trash"></span>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            <tr th:each="task: ${totalTasks}"
+                th:if="${task.completed}"
+                data-type="completedTotal"
+                style="display:none">
+                <td th:text="${task.title}"></td>
+                <td>Completed</td>
+                <td th:text="${task.dueDate}"></td>
+                <td class="buttons-container">
+                    <form class="buttons-container flex-1" method="post" th:action="@{/api/tasks/delete/}+${task.id}">
+                        <input name="_method" type="hidden" value="DELETE"/>
+                        <button class="btn btn-delete flex-1" type="submit">
+                            <span class="bx bx-trash"></span>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <!-- Mobile Cards -->
+        <div class="mobile-task-list" id="mobile-task-list">
+            <div th:each="task: ${pendingTasks}"
+                 class="mobile-task-card"
+                 th:data-type="${task.dueDate == today} ? 'pendingToday' : 'pendingTotal'">
+                <div class="mobile-task-info">
+                    <span class="mobile-task-title" th:text="${task.title}"></span>
+                    <span class="mobile-task-status pending">Pending</span>
+                    <span class="mobile-task-date" th:text="'Due: ' + ${task.dueDate}"></span>
+                </div>
+                <div class="mobile-task-actions">
+                    <form th:action="@{/api/tasks/update/}+${task.id}">
+                        <button class="btn btn-edit" type="submit"><span class="bx bx-edit"></span></button>
+                    </form>
+                    <form th:action="@{/api/tasks/complete/}+${task.id}" th:method="post">
+                        <button class="btn btn-complete" onmousedown="party.confetti(this)" type="submit"><span class="bx bx-party"></span></button>
+                    </form>
+                    <form method="post" th:action="@{/api/tasks/delete/}+${task.id}">
+                        <input name="_method" type="hidden" value="DELETE"/>
+                        <button class="btn btn-delete" type="submit"><span class="bx bx-trash"></span></button>
+                    </form>
+                </div>
+            </div>
+            <div th:each="task: ${totalTasks}"
+                 th:if="${task.completed}"
+                 class="mobile-task-card"
+                 data-type="completedTotal"
+                 style="display:none">
+                <div class="mobile-task-info">
+                    <span class="mobile-task-title" th:text="${task.title}"></span>
+                    <span class="mobile-task-status completed">Completed</span>
+                    <span class="mobile-task-date" th:text="'Due: ' + ${task.dueDate}"></span>
+                </div>
+                <div class="mobile-task-actions">
+                    <form method="post" th:action="@{/api/tasks/delete/}+${task.id}">
+                        <input name="_method" type="hidden" value="DELETE"/>
+                        <button class="btn btn-delete" type="submit"><span class="bx bx-trash"></span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
