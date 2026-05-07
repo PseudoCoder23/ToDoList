@@ -14,6 +14,30 @@ A full-stack task management web application built with Spring Boot, Spring Secu
 
 ---
 
+## Screenshots
+
+### 🖥️ Desktop
+
+| Dashboard | Dark Mode |
+|---|---|
+| ![Dashboard](docs/screenshots/Dashboard.png) | ![Dark Mode](docs/screenshots/Dark-mode.png) |
+
+| Tasks | Profile |
+|---|---|
+| ![Tasks](docs/screenshots/Tasks.png) | ![Profile](docs/screenshots/Profile.png) |
+
+| Login | Register |
+|---|---|
+| ![Login](docs/screenshots/Login.png) | ![Register](docs/screenshots/Register.png) |
+
+### 📱 Mobile
+
+| Dashboard | Tasks | Profile | Dark Mode |
+|---|---|---|---|
+| ![Mobile Dashboard](docs/screenshots/mobile-dashboard.png) | ![Mobile Tasks](docs/screenshots/mobile-tasks.png) | ![Mobile Profile](docs/screenshots/mobile-profile.png) | ![Mobile Dark Mode](docs/screenshots/mobile-dark-mode.png) |
+
+---
+
 ## Table of Contents
 
 - [Features](#features)
